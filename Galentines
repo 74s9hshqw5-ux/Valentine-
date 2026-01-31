@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentines 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    .card {
+        background: white;
+        padding: 30px 25px;
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        width: 90%;
+        max-width: 420px;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+        color: #ff4d6d;
+        margin: 15px 0;
+    }
+
+    p {
+        color: #555;
+        font-size: 1.3rem;
+        line-height: 1.4;
+    }
+
+    .hearts {
+        font-size: 2.2rem;
+        margin: 15px 0;
+    }
+
+    .names {
+        margin: 20px 0;
+        font-size: 1.8rem;
+        font-weight: bold;
+    }
+
+    .luu {
+        color: #3b82f6; /* blue */
+    }
+
+    .lwa {
+        color: #22c55e; /* green */
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 16px 30px;
+        border: none;
+        border-radius: 40px;
+        font-size: 1.3rem;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.2s;
+    }
+
+    .yes {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .yes:hover {
+        transform: scale(1.05);
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 24px;
+        animation: floatUp linear infinite;
+        opacity: 0.85;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-120vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Hey My Besties 💕</h1>
+
+    <div class="names">
+        <div class="luu">Luu 💙</div>
+        <div class="lwa">Lwa 💚</div>
+    </div>
+
+    <div class="hearts">💖 💕 💘</div>
+
+    <p>
+        Life is sweeter with you two by my side,<br>
+        so I had to ask…
+    </p>
+
+    <h2>Will you be my Valentines? 🥹💐</h2>
+
+    <button class="yes" onclick="sayYes()">YES OBVIOUSLY 😍</button>
+</div>
+
+<div class="card hidden" id="celebrate">
+    <h1>IT’S OFFICIAL 💃🏽💖</h1>
+
+    <div class="names">
+        <div class="luu">Luu 💙</div>
+        <div class="lwa">Lwa 💚</div>
+    </div>
+
+    <div class="hearts">🎉 💐 💕</div>
+
+    <p>
+        Besties turned Valentines 💅🏽<br>
+        Love you foreverrr 🥹💖
+    </p>
+</div>
+
+<script>
+    function sayYes() {
+        document.getElementById("card").classList.add("hidden");
+        document.getElementById("celebrate").classList.remove("hidden");
+    }
+
+    const heartEmojis = ["💙","💚","💖","💕"];
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        heart.style.fontSize = (22 + Math.random() * 24) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
